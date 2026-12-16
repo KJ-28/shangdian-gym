@@ -145,7 +145,7 @@ test('云开发环境：环境 ID 抽离到 config，公开仓库不含真实 ID
   assert.ok(example.includes('cloudEnv'), '模板应声明 cloudEnv');
   assert.ok(/cloud1-x+/.test(example), '模板应使用占位环境 ID，不含真实值');
   const gi = fs.readFileSync(path.join(root, '.gitignore'), 'utf8');
-  assert.ok(/(^|\n)config\.js(\n|$)/.test(gi), 'config.js 应被 gitignore 排除');
+  assert.ok(gi.split(/\r?\n/).includes('config.js'), 'config.js 应被 gitignore 排除（兼容 Windows CRLF 行尾）');
 });
 
 test('主包体积：小于微信 1.5MB 限制', () => {
