@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/KJ-28/shangdian-gym/actions/workflows/tests.yml"><img alt="自动化测试" src="https://github.com/KJ-28/shangdian-gym/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-111111?style=flat-square"></a>
   <img alt="微信小程序：原生开发" src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E5%B0%8F%E7%A8%8B%E5%BA%8F-%E5%8E%9F%E7%94%9F%E5%BC%80%E5%8F%91-07C160?style=flat-square&logo=wechat&logoColor=white">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
   <img alt="Node.js 22+" src="https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white">
@@ -94,6 +95,7 @@
 ```text
 上电Gym/
 ├── app.js / app.json / app.wxss     # 小程序入口、路由、全局设计令牌
+├── LICENSE                          # MIT 开源许可证
 ├── pages/
 │   ├── equipment/                   # 器械首页：搜索、筛选、热门与列表
 │   ├── equipment-detail/            # 器械详情与分步动作教学
@@ -179,6 +181,8 @@ npm test
 - 提交代码前请先开 Issue 对齐范围；变更后运行 `npm test`，同步更新数据、截图与 README。具体约定见 [AGENTS.md](AGENTS.md)。
 - 也可以在小程序「我的 → 关于上电GYM」中复制联系邮箱。
 
-## 许可说明
+## 许可证
 
-本仓库目前**未声明开源许可证**。代码和图片公开可见不代表可以自由复制、转载或商用；如需使用图片或内容，请先通过 Issue 联系作者。
+本项目采用 [MIT License](LICENSE) 开源，版权所有 (c) 2026 KJ-28。
+
+你可以自由使用、复制、修改、合并、发布、分发、再许可和销售本软件的副本，但需在副本或重要部分中保留版权声明和许可声明。软件按「原样」提供，不附带任何明示或暗示的担保。

@@ -120,11 +120,29 @@ test('README 的功能数量声明与当前数据一致，截图素材脚本保�
   }
 });
 
-test('README 保留内容边界与许可说明，不把规划写成已有功能', () => {
-  assert.match(readme, /未声明开源许可证/);
+test('README 保留内容边界说明，不把规划写成已有功能', () => {
+  assert.ok(!readme.includes('未声明开源许可证'), '项目已采用 MIT，README 不应还写未声明许可证');
   assert.match(readme, /不能替代医生/);
   assert.match(readme, /暂不做训练计划、热量统计、社交与 AI 教练/);
   assert.match(readme, /后续可能探索的方向而非当前已有功能/);
+});
+
+test('项目采用 MIT 许可证，LICENSE、README 与 package.json 保持一致', () => {
+  const license = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8');
+  assert.match(license, /^MIT License\r?\n/);
+  assert.match(license, /Copyright \(c\) 2026 KJ-28/);
+  assert.match(license, /Permission is hereby granted, free of charge/);
+  assert.match(license, /The above copyright notice and this permission notice shall be included/);
+  assert.match(license, /THE SOFTWARE IS PROVIDED "AS IS"/);
+  assert.match(license, /OUT OF OR IN CONNECTION WITH THE SOFTWARE/);
+
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+  assert.equal(pkg.license, 'MIT');
+
+  assert.ok(readme.includes('本项目采用 [MIT License](LICENSE) 开源'), 'README 应明确声明并链接 MIT');
+  assert.ok(readme.includes('版权所有 (c) 2026 KJ-28'), 'README 应写清版权年份与持有人');
+  assert.ok(readme.includes('shields.io/badge/License-MIT'), 'README 应展示 MIT 徽章');
+  assert.ok(!readme.includes('未声明开源许可证'), 'README 不应保留旧的未声明许可证说明');
 });
 
 test('根目录提供一键测试脚本与 CI 配置', () => {
