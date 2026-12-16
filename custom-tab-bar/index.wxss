@@ -1,0 +1,50 @@
+/* 自定义 TabBar：四项均为图标 + 文字 */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: #FFFFFF;
+  border-top: 1rpx solid #E8E8E8;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 100;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "SF Pro SC", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+}
+
+.tab {
+  flex: 1;
+  height: 112rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rpx;
+  transition: color 120ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 120ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.tab-icon {
+  width: 42rpx;
+  height: 42rpx;
+  display: block;
+  flex-shrink: 0;
+}
+
+.tab-text {
+  font-size: 22rpx;
+  line-height: 1.2;
+  font-weight: 500;
+  color: #999999;
+  letter-spacing: 1rpx;
+  transition: color 120ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 120ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.tab-active .tab-text {
+  color: #111111;
+  font-weight: 800;
+}
+
+.tab-hover {
+  opacity: 0.6;
+}

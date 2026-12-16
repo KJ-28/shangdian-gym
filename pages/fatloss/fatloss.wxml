@@ -1,0 +1,141 @@
+<nav-bar />
+
+<view class="page">
+  <!-- 减脂基础知识 -->
+  <view class="section-head">减脂基础知识</view>
+  <view
+    class="row-card"
+    data-id="{{basics.id}}"
+    hover-class="row-card-hover"
+    hover-stay-time="80"
+    aria-role="button"
+    aria-label="{{basics.title}}"
+    bindtap="onToggle"
+  >
+    <view class="row-main">
+      <view class="row-title">{{basics.title}}</view>
+      <view class="row-sub">{{basics.subtitle}}</view>
+    </view>
+    <view class="row-arrow {{expandedId === basics.id ? 'open' : ''}}"></view>
+  </view>
+  <view class="row-detail" wx:if="{{expandedId === basics.id}}">
+    <view class="divider"></view>
+    <view class="block-text" wx:for="{{basics.content}}" wx:key="*this">· {{item}}</view>
+  </view>
+
+  <!-- 饮食指导 -->
+  <view class="section-head">饮食指导</view>
+  <block wx:for="{{diet}}" wx:key="id">
+    <view
+      class="row-card"
+      data-id="{{item.id}}"
+      hover-class="row-card-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{item.title}}"
+      bindtap="onToggle"
+    >
+      <view class="row-main">
+        <view class="row-title">{{item.title}}</view>
+        <view class="row-sub">{{item.subtitle}}</view>
+      </view>
+      <view class="row-arrow {{expandedId === item.id ? 'open' : ''}}"></view>
+    </view>
+    <view class="row-detail" wx:if="{{expandedId === item.id}}">
+      <view class="divider"></view>
+      <view class="block-text" wx:for="{{item.content}}" wx:for-item="line" wx:key="*this">· {{line}}</view>
+    </view>
+  </block>
+
+  <!-- 有氧运动方式 -->
+  <view class="section-head">有氧运动方式</view>
+  <block wx:for="{{cardioGuide}}" wx:key="id">
+    <view
+      class="row-card"
+      data-id="{{item.id}}"
+      hover-class="row-card-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{item.title}}"
+      bindtap="onToggle"
+    >
+      <view class="row-img">
+        <image
+          wx:if="{{!item.imgError}}"
+          src="{{item.image}}"
+          mode="aspectFit"
+          lazy-load
+          data-id="{{item.id}}"
+          binderror="onImgError"
+        />
+        <view class="img-fallback" wx:else>图片加载失败</view>
+      </view>
+      <view class="row-main">
+        <view class="row-title">{{item.title}}</view>
+        <view class="row-sub">{{item.subtitle}}</view>
+      </view>
+      <view class="row-arrow {{expandedId === item.id ? 'open' : ''}}"></view>
+    </view>
+    <view class="row-detail" wx:if="{{expandedId === item.id}}">
+      <view class="divider"></view>
+      <view class="block-text" wx:for="{{item.content}}" wx:for-item="line" wx:key="*this">· {{line}}</view>
+    </view>
+  </block>
+
+  <!-- 运动安排 -->
+  <view class="section-head">运动安排</view>
+  <block wx:for="{{training}}" wx:key="id">
+    <view
+      class="row-card"
+      data-id="{{item.id}}"
+      hover-class="row-card-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{item.title}}"
+      bindtap="onToggle"
+    >
+      <view class="row-main">
+        <view class="row-title">{{item.title}}</view>
+        <view class="row-sub">{{item.subtitle}}</view>
+      </view>
+      <view class="row-arrow {{expandedId === item.id ? 'open' : ''}}"></view>
+    </view>
+    <view class="row-detail" wx:if="{{expandedId === item.id}}">
+      <view class="divider"></view>
+      <view class="block-text" wx:for="{{item.content}}" wx:for-item="line" wx:key="*this">· {{line}}</view>
+    </view>
+  </block>
+
+  <!-- 常见误区 -->
+  <view class="section-head">常见误区</view>
+  <view class="card">
+    <view class="mistake" wx:for="{{mistakes}}" wx:key="wrong">
+      <view class="block-text">✕ {{item.wrong}}</view>
+      <view class="block-text correct">✓ {{item.correct}}</view>
+    </view>
+  </view>
+
+  <!-- 训练建议 -->
+  <view class="section-head">训练建议</view>
+  <view
+    class="row-card"
+    data-id="{{tips.id}}"
+    hover-class="row-card-hover"
+    hover-stay-time="80"
+    aria-role="button"
+    aria-label="{{tips.title}}"
+    bindtap="onToggle"
+  >
+    <view class="row-main">
+      <view class="row-title">{{tips.title}}</view>
+      <view class="row-sub">{{tips.subtitle}}</view>
+    </view>
+    <view class="row-arrow {{expandedId === tips.id ? 'open' : ''}}"></view>
+  </view>
+  <view class="row-detail" wx:if="{{expandedId === tips.id}}">
+    <view class="divider"></view>
+    <view class="block-text" wx:for="{{tips.content}}" wx:key="*this">· {{item}}</view>
+  </view>
+
+  <view class="note">以上内容为基础科普，个体情况不同，如有不适请咨询专业人士。</view>
+</view>

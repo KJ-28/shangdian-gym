@@ -1,0 +1,80 @@
+@import "../../app.wxss";
+
+/* 分类筛选：横向 chip */
+.chip-scroll {
+  white-space: nowrap;
+  margin-bottom: var(--s-3);
+}
+
+.chip {
+  display: inline-block;
+  padding: 12rpx 28rpx;
+  margin-right: var(--s-2);
+  font-size: var(--f-sub);
+  color: var(--c-text);
+  background: var(--c-card);
+  border-radius: var(--r-pill);
+  transition: background-color var(--dur-press) var(--ease), color var(--dur) var(--ease);
+}
+
+.chip-active {
+  background: var(--c-accent);
+  color: #FFFFFF;
+}
+
+.chip-hover {
+  background: var(--c-card-press);
+}
+
+.chip-active.chip-hover {
+  background: #333333;
+}
+
+/* 热门器械：横向卡片 */
+.popular-scroll {
+  white-space: nowrap;
+  margin-bottom: var(--s-3);
+}
+
+.popular-card {
+  display: inline-block;
+  width: 200rpx;
+  margin-right: var(--s-3);
+  background: var(--c-card);
+  border-radius: var(--r-card);
+  padding: var(--s-3);
+  box-sizing: border-box;
+  transition: background-color var(--dur-press) var(--ease);
+}
+
+.popular-card-hover {
+  background: var(--c-card-press);
+}
+
+.popular-img {
+  width: 100%;
+  height: 152rpx;
+  background: #FFFFFF;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popular-img image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.popular-name {
+  margin-top: var(--s-2);
+  font-size: var(--f-sub);
+  font-weight: 600;
+  color: var(--c-text);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

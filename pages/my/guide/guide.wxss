@@ -1,0 +1,14 @@
+@import "../../../app.wxss";
+
+.faq-q {
+  font-size: var(--f-body);
+  font-weight: 700;
+  color: var(--c-text);
+  margin-bottom: var(--s-1);
+}
+
+.faq-a {
+  font-size: var(--f-sub);
+  color: var(--c-text-sub);
+  line-height: 1.6;
+}

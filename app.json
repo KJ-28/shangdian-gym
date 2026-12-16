@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/equipment/equipment",
+    "pages/muscle/muscle",
+    "pages/fatloss/fatloss",
+    "pages/my/my",
+    "pages/equipment-detail/equipment-detail",
+    "pages/my/guide/guide"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "上电GYM",
+    "backgroundColor": "#FFFFFF"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#777777",
+    "selectedColor": "#111111",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/equipment/equipment",
+        "text": "器械"
+      },
+      {
+        "pagePath": "pages/muscle/muscle",
+        "text": "增肌"
+      },
+      {
+        "pagePath": "pages/fatloss/fatloss",
+        "text": "减脂"
+      },
+      {
+        "pagePath": "pages/my/my",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

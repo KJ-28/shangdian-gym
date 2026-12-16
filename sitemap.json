@@ -1,0 +1,4 @@
+{
+  "desc": "上电GYM",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

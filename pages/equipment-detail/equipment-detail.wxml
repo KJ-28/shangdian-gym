@@ -1,0 +1,131 @@
+<nav-bar title="{{detail.found ? detail.name : '器械详情'}}" back />
+
+<view class="page-plain" wx:if="{{detail.found}}">
+
+  <!-- 1. 器械基本信息 -->
+  <view class="hero">
+    <image
+      wx:if="{{!heroError}}"
+      class="hero-img"
+      src="{{detail.image}}"
+      mode="aspectFit"
+      binderror="onHeroError"
+    />
+    <view class="img-fallback" wx:else>图片加载失败</view>
+  </view>
+
+  <view class="title-row">
+    <view class="detail-name">{{detail.name}}</view>
+    <view
+      class="fav-btn {{isFav ? 'fav-btn-active' : ''}}"
+      hover-class="fav-btn-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{isFav ? '取消收藏' : '收藏'}}"
+      bindtap="onToggleFav"
+    >{{isFav ? '★ 已收藏' : '☆ 收藏'}}</view>
+  </view>
+  <view class="detail-desc">{{detail.description}}</view>
+
+  <!-- 训练肌群：左侧示意图（红色为主动肌），右侧肌群标签 -->
+  <view class="muscle-block">
+    <view class="muscle-map" wx:if="{{detail.muscleMap}}">
+      <image
+        wx:if="{{!muscleMapError}}"
+        class="muscle-map-img"
+        src="{{detail.muscleMap}}"
+        mode="aspectFit"
+        lazy-load
+        binderror="onMuscleMapError"
+      />
+      <view class="img-fallback" wx:else>图片加载失败</view>
+    </view>
+
+    <view class="muscle-info {{detail.muscleMap ? '' : 'muscle-info-full'}}">
+      <view class="muscle-row">
+        <view class="muscle-label">主要锻炼肌群</view>
+        <view class="muscle-tags">
+          <text class="tag" wx:for="{{detail.mainMuscles}}" wx:key="*this">{{item}}</text>
+          <text class="pending" wx:if="{{detail.mainMuscles.length === 0}}">待补充</text>
+        </view>
+      </view>
+      <view class="muscle-row">
+        <view class="muscle-label">辅助锻炼肌群</view>
+        <view class="muscle-tags">
+          <text class="tag" wx:for="{{detail.secondaryMuscles}}" wx:key="*this">{{item}}</text>
+          <text class="pending" wx:if="{{detail.secondaryMuscles.length === 0}}">待补充</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="note" wx:if="{{detail.needsReview}}">该器械的名称与照片对应关系待核对，如有误请以现场器械铭牌为准。</view>
+  <view class="note">教学内容为通用说明，使用前请以器械铭牌与现场实际调整方式为准。</view>
+
+  <!-- 2. 器械调整方法 -->
+  <view class="section-head">器械调整方法</view>
+  <view class="card">
+    <view class="block-text" wx:for="{{detail.adjustment.steps}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    <view class="pending" wx:if="{{detail.adjustment.pending}}">该器械的调整方法待补充</view>
+  </view>
+
+  <!-- 3. 正确动作教学 -->
+  <view class="section-head">正确动作教学</view>
+  <block wx:if="{{!detail.actions.pending}}">
+    <view class="step-card" wx:for="{{detail.actions.steps}}" wx:key="index">
+      <view class="step-img" wx:if="{{item.image}}">
+        <image
+          wx:if="{{!stepErrors[index]}}"
+          src="{{item.image}}"
+          mode="aspectFit"
+          lazy-load
+          data-index="{{index}}"
+          binderror="onStepImgError"
+        />
+        <view class="img-fallback" wx:else>图片加载失败</view>
+      </view>
+      <view class="step-main">
+        <view class="step-name">{{item.index}}. {{item.name}}</view>
+        <view class="step-desc">{{item.description}}</view>
+      </view>
+    </view>
+  </block>
+  <view class="card" wx:else>
+    <view class="pending">该器械的动作教学待补充</view>
+  </view>
+
+  <!-- 4. 常见错误 -->
+  <view class="section-head">常见错误</view>
+  <view class="card">
+    <block wx:if="{{!detail.mistakes.pending}}">
+      <view class="mistake" wx:for="{{detail.mistakes.items}}" wx:key="wrong">
+        <view class="block-text">✕ {{item.wrong}}</view>
+        <view class="block-text correct">✓ {{item.correct}}</view>
+      </view>
+    </block>
+    <view class="pending" wx:else>该器械的常见错误待补充</view>
+  </view>
+
+  <!-- 5. 安全注意事项 -->
+  <view class="section-head">安全注意事项</view>
+  <view class="card">
+    <block wx:if="{{!detail.safety.pending}}">
+      <view class="block-text" wx:for="{{detail.safety.items}}" wx:key="*this">· {{item}}</view>
+    </block>
+    <view class="pending" wx:else>该器械的安全注意事项待补充</view>
+  </view>
+</view>
+
+<!-- 未找到对应器械 -->
+<view class="page-plain" wx:else>
+  <view class="empty">
+    <view>未找到该器械，可能已下架或链接有误</view>
+    <view
+      class="empty-action"
+      hover-class="empty-action-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      bindtap="onBack"
+    >返回器械列表</view>
+  </view>
+</view>

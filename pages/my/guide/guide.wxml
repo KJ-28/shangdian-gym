@@ -1,0 +1,13 @@
+<nav-bar title="使用指南" back />
+
+<view class="page-plain">
+  <view class="card">
+    <view class="block-text" wx:for="{{steps}}" wx:key="*this">{{item}}</view>
+  </view>
+
+  <view class="section-head">常见问题</view>
+  <view class="card" wx:for="{{faqs}}" wx:key="question">
+    <view class="faq-q">{{item.question}}</view>
+    <view class="faq-a">{{item.answer}}</view>
+  </view>
+</view>

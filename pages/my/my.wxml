@@ -1,0 +1,90 @@
+<nav-bar />
+
+<view class="page">
+  <block wx:for="{{entries}}" wx:key="id">
+    <view
+      class="row-card"
+      data-id="{{item.id}}"
+      hover-class="row-card-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{item.title}}"
+      bindtap="onToggle"
+    >
+      <view class="entry-icon {{item.id}}"></view>
+      <view class="row-main">
+        <view class="row-title">{{item.title}}</view>
+      </view>
+      <view class="row-arrow {{expandedId === item.id ? 'open' : ''}}"></view>
+    </view>
+
+    <!-- 我的收藏 -->
+    <view class="row-detail" wx:if="{{expandedId === item.id && item.id === 'favorites'}}">
+      <view class="divider"></view>
+      <block wx:if="{{favoriteItems.length > 0}}">
+        <view
+          class="fav-row"
+          wx:for="{{favoriteItems}}"
+          wx:for-item="fav"
+          wx:key="id"
+          data-id="{{fav.id}}"
+          hover-class="fav-row-hover"
+          hover-stay-time="80"
+          aria-role="button"
+          aria-label="{{fav.name}}"
+          bindtap="onOpenDetail"
+        >
+          <view class="row-img fav-thumb">
+            <image
+              wx:if="{{!fav.imgError}}"
+              src="{{fav.thumb}}"
+              mode="aspectFit"
+              lazy-load
+              data-id="{{fav.id}}"
+              binderror="onFavImgError"
+            />
+            <view class="img-fallback" wx:else>图片加载失败</view>
+          </view>
+          <view class="fav-row-main">
+            <view class="fav-row-name">{{fav.name}}</view>
+            <view class="row-sub">主要肌群：{{fav.mainMuscle}}</view>
+          </view>
+          <view class="row-arrow"></view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="pending">还没有收藏的器械</view>
+        <view
+          class="empty-action"
+          hover-class="empty-action-hover"
+          hover-stay-time="80"
+          aria-role="button"
+          bindtap="onGoEquipment"
+        >去器械页看看</view>
+      </block>
+    </view>
+
+    <!-- 使用指南 -->
+    <view class="row-detail" wx:if="{{expandedId === item.id && item.id === 'guide'}}">
+      <view class="divider"></view>
+      <view class="block-text" wx:for="{{guideSteps}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 关于上电GYM -->
+    <view class="row-detail" wx:if="{{expandedId === item.id && item.id === 'about'}}">
+      <view class="divider"></view>
+      <view class="block-text">{{aboutIntro}}</view>
+      <view class="block-text">{{aboutScope}}</view>
+      <view class="block-text about-quote">{{aboutQuote}}</view>
+      <view class="block-text about-contact">{{aboutContact}}</view>
+      <view
+        class="about-email"
+        hover-class="about-email-hover"
+        hover-stay-time="80"
+        aria-role="button"
+        aria-label="复制邮箱地址"
+        bindtap="onCopyEmail"
+      >{{aboutEmail}}</view>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,141 @@
+@import "../../app.wxss";
+
+/* 部位展示图 */
+.muscle-thumb {
+  width: 148rpx;
+  height: 148rpx;
+}
+
+.muscle-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.muscle-title {
+  font-size: var(--f-title);
+  font-weight: 800;
+}
+
+/* 部位英文名：与中文标题同字号同字重 */
+.muscle-en {
+  margin-left: var(--s-2);
+  font-size: var(--f-title);
+  font-weight: 800;
+  color: var(--c-text);
+  letter-spacing: 1rpx;
+}
+
+.group-intro {
+  color: var(--c-text-sub);
+  margin-bottom: var(--s-3);
+}
+
+/* 分组内小标题 */
+.sub-head {
+  font-size: var(--f-sub);
+  font-weight: 700;
+  color: var(--c-text);
+  margin: var(--s-3) 0 var(--s-2);
+}
+
+/* 相关器械行 */
+.equip-row {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: var(--r-sm);
+  padding: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-2);
+  transition: background-color var(--dur-press) var(--ease);
+}
+
+.equip-row-hover {
+  background: #F0F0F0;
+}
+
+.equip-row-img {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  background: var(--c-card);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  margin-right: var(--s-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.equip-row-img image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.equip-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.equip-row-name {
+  font-size: var(--f-body);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.equip-row-sub {
+  margin-top: 4rpx;
+  font-size: var(--f-caption);
+  color: var(--c-text-sub);
+}
+
+/* 训练动作 */
+.action {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: var(--r-sm);
+  padding: var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.action:last-child {
+  margin-bottom: 0;
+}
+
+.action-img {
+  width: 120rpx;
+  height: 120rpx;
+  flex-shrink: 0;
+  background: var(--c-card);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  margin-right: var(--s-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-img image {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.action-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.action-name {
+  font-size: var(--f-body);
+  font-weight: 700;
+  margin-bottom: var(--s-1);
+}
+
+.action-tips {
+  font-size: var(--f-caption);
+  color: var(--c-text);
+  line-height: 1.7;
+  word-break: break-word;
+}

@@ -1,0 +1,7 @@
+@import "../../app.wxss";
+
+/* 页面末尾提示与内容拉开距离 */
+.note {
+  margin-top: var(--s-4);
+  margin-bottom: var(--s-5);
+}

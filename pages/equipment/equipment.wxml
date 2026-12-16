@@ -1,0 +1,164 @@
+<nav-bar />
+
+<view class="page">
+
+  <!-- 搜索：仅匹配器械名称与别名 -->
+  <view class="search-box">
+    <view class="search-icon"></view>
+    <input
+      class="search-input"
+      placeholder="搜索器械名称..."
+      placeholder-class="search-placeholder"
+      value="{{keyword}}"
+      confirm-type="search"
+      bindinput="onKeywordInput"
+    />
+    <view
+      class="search-clear"
+      wx:if="{{keyword}}"
+      hover-class="search-clear-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="清空搜索"
+      bindtap="onClearSearch"
+    >×</view>
+  </view>
+
+  <!-- 肌肉部位快捷分类 -->
+  <view class="section-head">肌肉部位</view>
+  <scroll-view class="chip-scroll" scroll-x enable-flex>
+    <view
+      class="chip {{activeBodyPart === item.id ? 'chip-active' : ''}}"
+      wx:for="{{bodyParts}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      hover-class="chip-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      bindtap="onBodyPartTap"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 器械类型分类 -->
+  <view class="section-head">器械类型</view>
+  <scroll-view class="chip-scroll" scroll-x enable-flex>
+    <view
+      class="chip {{activeType === item.id ? 'chip-active' : ''}}"
+      wx:for="{{types}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      hover-class="chip-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      bindtap="onTypeTap"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 热门器械 -->
+  <block wx:if="{{popular.length > 0 && !keyword && activeBodyPart === 'all' && activeType === 'all'}}">
+    <view class="section-head">热门器械</view>
+    <scroll-view class="popular-scroll" scroll-x enable-flex>
+      <view
+        class="popular-card"
+        wx:for="{{popular}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="popular-card-hover"
+        hover-stay-time="80"
+        aria-role="button"
+        aria-label="{{item.name}}"
+        bindtap="onOpenDetail"
+      >
+        <view class="popular-img">
+          <image
+            wx:if="{{!item.imgError}}"
+            src="{{item.thumb || item.image}}"
+            mode="aspectFit"
+            lazy-load
+            data-id="{{item.id}}"
+            binderror="onImgError"
+          />
+          <view class="img-fallback" wx:else>图片加载失败</view>
+        </view>
+        <view class="popular-name">{{item.name}}</view>
+      </view>
+    </scroll-view>
+  </block>
+
+  <!-- 新手入门指南入口 -->
+  <view
+    class="row-card"
+    wx:if="{{!keyword && activeBodyPart === 'all' && activeType === 'all'}}"
+    hover-class="row-card-hover"
+    hover-stay-time="80"
+    aria-role="button"
+    aria-label="新手入门指南"
+    bindtap="onOpenGuide"
+  >
+    <view class="row-main">
+      <view class="row-title">新手入门指南</view>
+      <view class="row-sub">第一次来健身房？先看这里</view>
+    </view>
+    <view class="row-arrow"></view>
+  </view>
+
+  <!-- 器械列表 -->
+  <view class="section-head">
+    {{keyword ? '搜索结果' : '全部器械'}}
+  </view>
+  <view class="result-count" wx:if="{{keyword}}">找到 {{equipments.length}} 台器械</view>
+
+  <view class="equip-list">
+    <view class="empty" wx:if="{{equipments.length === 0}}">
+      <view wx:if="{{keyword}}">未找到「{{keyword}}」相关器械</view>
+      <view wx:else>该分类下的器械待现场核对后补充</view>
+      <view
+        class="empty-action"
+        hover-class="empty-action-hover"
+        hover-stay-time="80"
+        aria-role="button"
+        bindtap="onResetFilters"
+      >{{keyword ? '清空搜索' : '查看全部器械'}}</view>
+    </view>
+
+    <view
+      class="row-card"
+      wx:for="{{equipments}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      hover-class="row-card-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{item.name}}，主要肌群 {{item.mainMuscles[0]}}"
+      bindtap="onOpenDetail"
+    >
+      <view class="row-img">
+        <image
+          wx:if="{{!item.imgError}}"
+          src="{{item.thumb || item.image}}"
+          mode="aspectFit"
+          lazy-load
+          data-id="{{item.id}}"
+          binderror="onImgError"
+        />
+        <view class="img-fallback" wx:else>图片加载失败</view>
+      </view>
+      <view class="row-main">
+        <view class="row-title">
+          {{item.name}}
+          <text
+            class="fav {{item.isFav ? 'fav-active' : ''}}"
+            data-id="{{item.id}}"
+            hover-class="fav-hover"
+            hover-stay-time="80"
+            aria-role="button"
+            aria-label="{{item.isFav ? '取消收藏' : '收藏'}}"
+            catchtap="onToggleFav"
+          >{{item.isFav ? '★' : '☆'}}</text>
+        </view>
+        <view class="row-sub">主要肌群：{{item.mainMuscles[0]}}</view>
+      </view>
+      <view class="row-arrow"></view>
+    </view>
+  </view>
+</view>

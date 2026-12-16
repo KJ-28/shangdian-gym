@@ -1,0 +1,20 @@
+<view class="tabbar">
+  <view
+    class="tab {{selected === index ? 'tab-active' : ''}}"
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    data-index="{{index}}"
+    hover-class="tab-hover"
+    hover-stay-time="120"
+    aria-role="button"
+    aria-label="{{item.text}}"
+    bindtap="onTap"
+  >
+    <image
+      class="tab-icon"
+      src="{{selected === index ? item.activeIcon : item.icon}}"
+      mode="aspectFit"
+    />
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

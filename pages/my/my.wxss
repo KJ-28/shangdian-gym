@@ -1,0 +1,66 @@
+@import "../../app.wxss";
+
+/* 收藏列表行（展开区内） */
+.fav-row {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: var(--r-sm);
+  padding: var(--s-2) var(--s-3);
+  margin-bottom: var(--s-2);
+  transition: background-color var(--dur-press) var(--ease);
+}
+
+.fav-row:last-child {
+  margin-bottom: 0;
+}
+
+.fav-row-hover {
+  background: #F0F0F0;
+}
+
+/* 收藏项器械缩略图 */
+.fav-thumb {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: var(--r-sm);
+}
+
+.fav-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.fav-row-name {
+  font-size: var(--f-body);
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+/* 空状态按钮在展开区内左对齐 */
+.row-detail .empty-action {
+  margin-top: var(--s-2);
+}
+
+.about-contact {
+  margin-top: var(--s-2);
+}
+
+/* 邮箱：点击复制 */
+.about-email {
+  display: inline-block;
+  font-size: var(--f-body);
+  color: var(--c-text);
+  font-weight: 600;
+  text-decoration: underline;
+  margin-top: 4rpx;
+}
+
+.about-email-hover {
+  opacity: 0.6;
+}
+
+.about-quote {
+  margin-top: var(--s-2);
+  font-weight: 600;
+}

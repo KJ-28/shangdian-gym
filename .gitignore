@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+
+# 本地真实云环境 ID（公开仓库只提交 config.example.js 模板）
+config.js
+
+# 源素材（体积大，不进代码仓库；成品图在 assets/images/）
+健身器材/
+
+# 开发用文档与脚本产物
+docs/preview/
+__pycache__/
+*.pyc
+
+# 内部工作日志（含本地环境信息，不进公开仓库）
+.workbuddy/

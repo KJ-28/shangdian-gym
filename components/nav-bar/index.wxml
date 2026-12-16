@@ -1,0 +1,24 @@
+<view class="nav-placeholder" style="height: {{statusBarHeight + navHeight}}px;"></view>
+
+<view class="nav" style="padding-top: {{statusBarHeight}}px;">
+  <view class="nav-inner" style="height: {{navHeight}}px; padding-right: {{rightGap}}px;">
+    <!-- 左侧：返回箭头（详情页） -->
+    <view class="nav-left">
+      <view
+        class="nav-back"
+        wx:if="{{back}}"
+        hover-class="nav-back-hover"
+        hover-stay-time="80"
+        aria-role="button"
+        aria-label="返回"
+        bindtap="onBack"
+      ></view>
+    </view>
+
+    <!-- 居中：品牌标题，作者标注位于其右下角 -->
+    <view class="nav-brand">
+      <text class="nav-title">{{title}}</text>
+      <text class="nav-sub" wx:if="{{subtitle && !back}}">{{subtitle}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+{
+  "note": "图谱2：1816x1195，5列2行，每格正背面双人像。box 为整图绝对坐标，框住人体区（排除顶部黑标题条与底部图例文字），脚本只补白不裁切。",
+  "cells": [
+    { "id": "press-plate-a",     "box": [90, 158, 394, 462] },
+    { "id": "chest-press-plate", "box": [429, 158, 724, 462] },
+    { "id": "seated-row",        "box": [759, 158, 1056, 462] },
+    { "id": "lat-pulldown-2",    "box": [1091, 158, 1386, 462] },
+    { "id": "cable-crossover",   "box": [1421, 166, 1715, 462] },
+    { "id": "incline-bench",     "box": [90, 704, 394, 1006] },
+    { "id": "adjustable-bench",  "box": [429, 704, 724, 1006] },
+    { "id": "power-rack",        "box": [759, 704, 1056, 1006] },
+    { "id": "pull-up-dip-tower", "box": [1091, 704, 1386, 1006] },
+    { "id": "elliptical",        "box": [1421, 710, 1715, 1006] }
+  ]
+}

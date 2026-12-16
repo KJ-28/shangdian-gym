@@ -1,0 +1,99 @@
+<nav-bar />
+
+<view class="page">
+  <block wx:for="{{groups}}" wx:key="id">
+    <view
+      class="row-card"
+      data-id="{{item.id}}"
+      hover-class="row-card-hover"
+      hover-stay-time="80"
+      aria-role="button"
+      aria-label="{{item.name}}"
+      bindtap="onToggleGroup"
+    >
+      <view class="row-img muscle-thumb">
+        <image
+          wx:if="{{!item.imgError}}"
+          src="{{item.image}}"
+          mode="aspectFit"
+          lazy-load
+          data-id="{{item.id}}"
+          binderror="onImgError"
+        />
+        <view class="img-fallback" wx:else>图片加载失败</view>
+      </view>
+      <view class="row-main">
+        <view class="muscle-title-row">
+          <text class="row-title muscle-title">{{item.name}}</text>
+          <text class="muscle-en">{{item.en}}</text>
+        </view>
+      </view>
+      <view class="row-arrow {{item.expanded ? 'open' : ''}}"></view>
+    </view>
+
+    <view class="row-detail" wx:if="{{item.expanded}}">
+      <view class="divider"></view>
+      <view class="block-text group-intro">{{item.intro}}</view>
+
+      <!-- 相关器械 -->
+      <view class="sub-head">相关器械</view>
+      <block wx:if="{{item.equipments.length > 0}}">
+        <view
+          class="equip-row"
+          wx:for="{{item.equipments}}"
+          wx:for-item="eq"
+          wx:key="id"
+          data-id="{{eq.id}}"
+          hover-class="equip-row-hover"
+          hover-stay-time="80"
+          aria-role="button"
+          aria-label="{{eq.name}}"
+          bindtap="onOpenDetail"
+        >
+          <view class="equip-row-img">
+            <image
+              wx:if="{{!eq.imgError}}"
+              src="{{eq.thumb || eq.image}}"
+              mode="aspectFit"
+              lazy-load
+              data-group="{{item.id}}"
+              data-equipment="{{eq.id}}"
+              binderror="onEquipImgError"
+            />
+            <view class="img-fallback" wx:else>图片加载失败</view>
+          </view>
+          <view class="equip-row-main">
+            <view class="equip-row-name">{{eq.name}}</view>
+            <view class="equip-row-sub">主要肌群：{{eq.mainMuscle}}</view>
+          </view>
+          <view class="row-arrow"></view>
+        </view>
+      </block>
+      <view class="pending" wx:else>该部位的器械待现场核对后补充</view>
+
+      <!-- 训练动作 -->
+      <view class="sub-head">训练动作</view>
+      <block wx:if="{{item.actions.length > 0}}">
+        <view class="action" wx:for="{{item.actions}}" wx:for-item="action" wx:key="id">
+          <view class="action-img">
+            <image
+              wx:if="{{!action.imgError}}"
+              src="{{action.image}}"
+              mode="aspectFit"
+              lazy-load
+              data-group="{{item.id}}"
+              data-action="{{action.id}}"
+              binderror="onActionImgError"
+            />
+            <view class="img-fallback" wx:else>图片加载失败</view>
+          </view>
+          <view class="action-info">
+            <view class="action-name">{{action.name}}</view>
+            <view class="action-tips">{{action.tips}}</view>
+          </view>
+        </view>
+      </block>
+      <view class="pending" wx:else>该部位暂无动作内容</view>
+    </view>
+  </block>
+</view>
