@@ -7,8 +7,9 @@
 page {
   --c-bg: #FFFFFF;
   --c-text: #111111;
-  --c-text-sub: #777777;
-  --c-text-muted: #999999;
+  /* 在 #FFFFFF 与 #F5F5F5 上均达到普通小字 4.5:1 对比度 */
+  --c-text-sub: #666666;
+  --c-text-muted: #6E6E6E;
   --c-card: #F5F5F5;
   --c-card-press: #EBEBEB;
   --c-line: #E8E8E8;
@@ -173,12 +174,18 @@ button {
 
 /* ---------- 收藏星标 ---------- */
 .fav {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
   font-size: 36rpx;
   line-height: 1;
-  color: #BBBBBB;
-  margin-left: var(--s-2);
-  padding: 8rpx;              /* 扩大点击热区 */
+  color: var(--c-text-muted);
+  /* 视觉位置基本不变，热区扩大到 88rpx（约 44px） */
+  margin: -23rpx -16rpx -23rpx var(--s-1);
+  padding: 0;
+  vertical-align: middle;
   transition: transform var(--dur-press) var(--ease), color var(--dur-press) var(--ease);
 }
 
@@ -322,12 +329,21 @@ button {
 
 /* 清空按钮 */
 .search-clear {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  margin: -24rpx -24rpx -24rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.search-clear-icon {
   width: 40rpx;
   height: 40rpx;
-  flex-shrink: 0;
-  margin-left: var(--s-2);
   border-radius: 50%;
-  background: #D8D8D8;
+  background: #666666;
   color: #FFFFFF;
   font-size: 24rpx;
   line-height: 40rpx;
@@ -335,7 +351,11 @@ button {
 }
 
 .search-clear-hover {
-  background: #BDBDBD;
+  background: transparent;
+}
+
+.search-clear-hover .search-clear-icon {
+  background: #444444;
 }
 
 /* 搜索结果计数 */
@@ -355,9 +375,13 @@ button {
 }
 
 .empty-action {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
   margin-top: var(--s-2);
-  padding: 16rpx 40rpx;
+  padding: 0 40rpx;
+  box-sizing: border-box;
   font-size: var(--f-sub);
   color: var(--c-text);
   background: var(--c-card);

@@ -86,7 +86,7 @@ Page({
   },
 
   _isRenderFresh(fav) {
-    return this.data.equipments.length > 0 && this._renderedSig === this._signature(fav);
+    return this._renderedSig === this._signature(fav);
   },
 
   _markRendered(fav) {
@@ -157,15 +157,16 @@ Page({
     const id = e.currentTarget.dataset.id;
     // 记录到失败集合，后续 _decorate 重建列表时保留该状态
     (this._imgErrorMap || (this._imgErrorMap = {}))[id] = true;
+    const patch = {};
     const index = this.data.equipments.findIndex((item) => item.id === id);
     if (index !== -1) {
-      this.setData({ [`equipments[${index}].imgError`]: true });
-      return;
+      patch[`equipments[${index}].imgError`] = true;
     }
     const pIndex = this.data.popular.findIndex((item) => item.id === id);
     if (pIndex !== -1) {
-      this.setData({ [`popular[${pIndex}].imgError`]: true });
+      patch[`popular[${pIndex}].imgError`] = true;
     }
+    if (Object.keys(patch).length > 0) this.setData(patch);
   },
 
   onToggleFav(e) {

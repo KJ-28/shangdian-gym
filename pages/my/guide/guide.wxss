@@ -1,5 +1,3 @@
-@import "../../../app.wxss";
-
 .faq-q {
   font-size: var(--f-body);
   font-weight: 700;

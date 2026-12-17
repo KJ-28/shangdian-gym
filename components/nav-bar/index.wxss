@@ -26,8 +26,21 @@
   flex-shrink: 0;
 }
 
-/* 返回箭头：CSS 绘制 */
+.nav-left-back {
+  margin-left: -28rpx;
+}
+
+/* 返回按钮热区 88rpx（约 44px），内部箭头仍是原来的视觉尺寸 */
 .nav-back {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-back-icon {
   width: 20rpx;
   height: 20rpx;
   flex-shrink: 0;
@@ -48,6 +61,10 @@
   justify-content: center;
   margin-left: 20rpx;
   min-width: 0;
+}
+
+.nav-brand-back {
+  margin-left: 0;
 }
 
 .nav-title {

@@ -1,4 +1,4 @@
-<view class="tabbar">
+<view class="tabbar" aria-role="tablist">
   <view
     class="tab {{selected === index ? 'tab-active' : ''}}"
     wx:for="{{list}}"
@@ -6,8 +6,9 @@
     data-index="{{index}}"
     hover-class="tab-hover"
     hover-stay-time="120"
-    aria-role="button"
-    aria-label="{{item.text}}"
+    aria-role="tab"
+    aria-label="{{item.text}}{{selected === index ? '，已选中' : ''}}"
+    aria-selected="{{selected === index}}"
     bindtap="onTap"
   >
     <image

@@ -9,9 +9,10 @@
       hover-stay-time="80"
       aria-role="button"
       aria-label="{{item.title}}"
+      aria-expanded="{{expandedId === item.id}}"
       bindtap="onToggle"
     >
-      <view class="entry-icon {{item.id}}"></view>
+      <view class="entry-icon {{item.id}}" aria-hidden="true"></view>
       <view class="row-main">
         <view class="row-title">{{item.title}}</view>
       </view>

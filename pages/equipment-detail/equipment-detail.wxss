@@ -1,5 +1,3 @@
-@import "../../app.wxss";
-
 /* 主图：统一 16:9 展示比例，避免拉伸变形 */
 .hero {
   background: var(--c-card);

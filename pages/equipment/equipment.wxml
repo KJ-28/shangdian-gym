@@ -21,7 +21,7 @@
       aria-role="button"
       aria-label="清空搜索"
       bindtap="onClearSearch"
-    >×</view>
+    ><text class="search-clear-icon">×</text></view>
   </view>
 
   <!-- 肌肉部位快捷分类 -->
@@ -35,6 +35,8 @@
       hover-class="chip-hover"
       hover-stay-time="80"
       aria-role="button"
+      aria-checked="{{activeBodyPart === item.id}}"
+      aria-label="{{item.name}}{{activeBodyPart === item.id ? '，已选中' : ''}}"
       bindtap="onBodyPartTap"
     >{{item.name}}</view>
   </scroll-view>
@@ -50,6 +52,8 @@
       hover-class="chip-hover"
       hover-stay-time="80"
       aria-role="button"
+      aria-checked="{{activeType === item.id}}"
+      aria-label="{{item.name}}{{activeType === item.id ? '，已选中' : ''}}"
       bindtap="onTypeTap"
     >{{item.name}}</view>
   </scroll-view>

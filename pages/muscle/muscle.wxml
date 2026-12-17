@@ -9,6 +9,7 @@
       hover-stay-time="80"
       aria-role="button"
       aria-label="{{item.name}}"
+      aria-expanded="{{item.expanded}}"
       bindtap="onToggleGroup"
     >
       <view class="row-img muscle-thumb">

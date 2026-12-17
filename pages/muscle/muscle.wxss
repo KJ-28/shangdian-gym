@@ -1,5 +1,3 @@
-@import "../../app.wxss";
-
 /* 部位展示图 */
 .muscle-thumb {
   width: 148rpx;

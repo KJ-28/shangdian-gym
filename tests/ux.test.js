@@ -29,7 +29,7 @@ test('全局样式：定义统一设计令牌', () => {
 
 test('全局样式：色彩仅使用规范色值', () => {
   const wxss = read('app.wxss');
-  const allowed = new Set(['#FFFFFF', '#111111', '#777777', '#999999', '#F5F5F5', '#EBEBEB', '#E8E8E8', '#000000', '#BBBBBB', '#D8D8D8', '#BDBDBD', '#333333']);
+  const allowed = new Set(['#FFFFFF', '#111111', '#666666', '#6E6E6E', '#F5F5F5', '#EBEBEB', '#E8E8E8', '#000000', '#444444', '#333333']);
   const used = [...wxss.matchAll(/#([0-9A-Fa-f]{6})\b/g)].map((m) => `#${m[1].toUpperCase()}`);
   for (const color of used) {
     assert.ok(allowed.has(color), `出现规范外色值 ${color}`);
