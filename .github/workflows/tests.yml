@@ -23,5 +23,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - name: Validate step-image quality
+        run: python -m pip install --quiet Pillow && python scripts/validate-action-images.py
       - name: Run tests
         run: npm test

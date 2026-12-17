@@ -16,10 +16,15 @@ function buildDetailView(equipment) {
   }
 
   const adjustmentSteps = toArray(equipment.adjustmentSteps);
+  const seenImages = Object.create(null);
   const actionSteps = toArray(equipment.actionSteps).map((step, index) => {
     // 占位图视为「暂无示意图」，视图层不渲染图片区块（避免显示灰色占位块）
     const rawImage = step.image || '';
-    const image = rawImage.includes('placeholder') ? '' : rawImage;
+    let image = rawImage.includes('placeholder') ? '' : rawImage;
+    // 原始素材不足时同一张图可能被复用到多个阶段：只在第一次展示，
+    // 后续步骤保留文字，不把同一照片伪装成不同动作阶段。
+    if (image && seenImages[image]) image = '';
+    if (image) seenImages[image] = true;
     return {
       index: index + 1,
       name: step.name || `步骤 ${index + 1}`,

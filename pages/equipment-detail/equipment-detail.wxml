@@ -78,6 +78,7 @@
           wx:if="{{!stepErrors[index]}}"
           src="{{item.image}}"
           mode="aspectFit"
+          webp="{{true}}"
           lazy-load
           data-index="{{index}}"
           binderror="onStepImgError"

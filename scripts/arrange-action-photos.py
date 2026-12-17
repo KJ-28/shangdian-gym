@@ -10,12 +10,16 @@
 若没有调整图，则 4 张动作图 1:1 对应。
 
 ADJUST_IDX: 每台器械「调整图」在原 4 张中的序号(0-based)，-1 表示没有。
-输出覆盖 assets/images/actions/<id>-1..4.jpg
+输出覆盖 assets/images/actions/<id>-1..4.webp
+
+成品规格：252x252 WebP q75。详情页步骤图显示 168rpx（84 CSS px），
+252px 对应 3x 屏需要的最小物理像素；不要把步骤图混入主包 JPEG 全量压缩，
+否则会回到 170px 模糊版本。若原始素材不足，本脚本仍会按步骤语义复用同一张图，
+utils/detail.js 会自动隐藏后续重复帧，只保留文字步骤。
 """
 import os
-import json
 
-from PIL import Image
+from PIL import Image, ImageOps, ImageStat
 from pillow_heif import register_heif_opener
 
 register_heif_opener()
@@ -23,7 +27,17 @@ register_heif_opener()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = os.path.join(ROOT, '健身器材', '器械动作教学示意图')
 OUT = os.path.join(ROOT, 'assets', 'images', 'actions')
-SIZE = 360
+SIZE = 252
+WEBP_QUALITY = 75
+
+# 原始素材不足时 arrange 会复用同一步照片；数据层只引用首个真实文件，
+# 后续重复帧由 utils/detail.js 折叠为文字步骤，不再生成第二份重复文件。
+STEP_ALIASES = {
+    'rower': {2: 1},
+    'chest-press-plate': {2: 1},
+    'lat-pulldown-2': {2: 1},
+    'leg-extension': {4: 3},
+}
 
 FOLDER_MAP = {
     '坐姿推胸机': 'chest-press',
@@ -72,7 +86,24 @@ ADJUST_IDX = {
 
 
 def to_square(path, size=SIZE):
-    im = Image.open(path).convert('RGB')
+    im = ImageOps.exif_transpose(Image.open(path)).convert('RGB')
+    orig_w, orig_h = im.size
+    # 个别实拍原片底部带有相机/传输造成的全黑损坏带：先裁掉异常暗带，
+    # 再等比装入白底方形；不要用中心裁切把左右的人物/器械截掉。
+    cut = orig_h
+    while cut > 0:
+        row = im.crop((0, cut - 1, orig_w, cut))
+        if ImageStat.Stat(row).mean[0] >= 25:
+            break
+        cut -= 1
+    trimmed = orig_h - cut > orig_h * 0.12
+    if trimmed:
+        im = im.crop((0, 0, orig_w, cut))
+        scale = size / max(im.width, im.height)
+        resized = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.Resampling.LANCZOS)
+        canvas = Image.new('RGB', (size, size), 'white')
+        canvas.paste(resized, ((size - resized.width) // 2, (size - resized.height) // 2))
+        return canvas
     w, h = im.size
     side = min(w, h)
     left = (w - side) // 2
@@ -111,9 +142,23 @@ def main():
         # 步骤1 = 准备图（器械/调整），步骤2-4 = 动作图
         outs = [prep_src] + [action_files[r] for r in plan[:3]]
         for step_i, src in enumerate(outs):
+            step_no = step_i + 1
+            canonical = STEP_ALIASES.get(eq_id, {}).get(step_no)
+            if canonical is not None:
+                # 重复帧不落盘，只保留文字步骤；数据中会指向 canonical 那张图。
+                continue
             img = to_square(os.path.join(d, src))
-            out = os.path.join(OUT, '%s-%d.jpg' % (eq_id, step_i + 1))
-            img.save(out, 'JPEG', quality=90, optimize=True)
+            out = os.path.join(OUT, '%s-%d.webp' % (eq_id, step_no))
+            img.save(out, 'WEBP', quality=WEBP_QUALITY, method=6)
+        # 移除被 WebP 替代的旧版 JPEG 以及重复帧旧文件，避免冗余进主包。
+        for step_i in range(1, 5):
+            legacy = os.path.join(OUT, '%s-%d.jpg' % (eq_id, step_i))
+            if os.path.exists(legacy):
+                os.remove(legacy)
+            if step_i in STEP_ALIASES.get(eq_id, {}):
+                alias_file = os.path.join(OUT, '%s-%d.webp' % (eq_id, step_i))
+                if os.path.exists(alias_file):
+                    os.remove(alias_file)
         print('%-24s 准备=%s 动作%d张 -> 4步' % (folder, '调整图' if adj else '首张动作', len(action_files)))
 
 

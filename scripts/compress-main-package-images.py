@@ -3,7 +3,8 @@
 压缩主包图片以满足微信 1.5MB 限制。
 
 原则：按「实际显示尺寸」压缩，不是无脑降质。
-- 步骤图（168rpx ≈ 84px 显示）：180x180 / q75
+- 步骤图已由 arrange-action-photos.py 直接产出 252x252 WebP（覆盖 3x 屏），
+  本脚本不再处理 actions/，避免把清晰版误压回 170px。
 - 器械主图（360rpx ≈ 180px 显示）：400x400 / q72
 - 大竖图（详情页 hero）：500x890 / q70
 - 肌群图：300x300 / q75
@@ -20,7 +21,6 @@ os.chdir(ROOT)
 
 # 目录 -> (最大边长, JPEG质量)
 RULES = {
-    'assets/images/actions': (170, 70),
     'assets/images/equipments': (400, 72),
     'assets/images/equipment-muscles': (300, 75),
     'assets/images/muscles': (300, 75),

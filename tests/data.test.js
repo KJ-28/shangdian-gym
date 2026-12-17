@@ -919,7 +919,22 @@ test('五台器械：保留文字步骤但不显示动作示意图', () => {
   }
 });
 
-test('实拍步骤图：19 台均有 4 张真实图，步骤名含准备/开始/执行/还原', () => {
+function readWebpSize(file) {
+  const fs = require('node:fs');
+  const buf = fs.readFileSync(file);
+  assert.strictEqual(buf.toString('ascii', 0, 4), 'RIFF', `${file}: 应为 RIFF 容器`);
+  assert.strictEqual(buf.toString('ascii', 8, 12), 'WEBP', `${file}: 应为 WebP`);
+  const chunk = buf.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') {
+    return { width: buf.readUIntLE(24, 3) + 1, height: buf.readUIntLE(27, 3) + 1 };
+  }
+  if (chunk === 'VP8 ') {
+    return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+  }
+  throw new Error(`${file}: 暂不支持的 WebP 编码块 ${chunk}`);
+}
+
+test('实拍步骤图：19 台均有 4 张 252px WebP 原片导出，步骤名含准备/开始/执行/还原', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const root = path.join(__dirname, '..');
@@ -927,17 +942,52 @@ test('实拍步骤图：19 台均有 4 张真实图，步骤名含准备/开始/
     'smith-machine', 'treadmill', 'spin-bike', 'rower', 'chest-press-pad', 'press-plate-a',
     'chest-press-plate', 'lat-pulldown-2', 'seated-row', 'incline-bench', 'adjustable-bench',
     'seated-biceps-curl', 'seated-triceps-extension', 'plate-lat-pulldown'];
+  const aliases = {
+    'chest-press-plate': { 2: 1 },
+    'lat-pulldown-2': { 2: 1 },
+    rower: { 2: 1 },
+    'leg-extension': { 4: 3 }
+  };
   for (const id of ids) {
     const eq = equipmentsData.equipments.find((e) => e.id === id);
     assert.ok(eq, `缺少器械 ${id}`);
     const names = eq.actionSteps.map((s) => s.name);
     assert.deepStrictEqual(names, ['准备姿势', '动作开始', '动作执行', '动作还原'], `${id}: 步骤名顺序错误`);
     for (let i = 1; i <= 4; i++) {
-      const rel = `/assets/images/actions/${id}-${i}.jpg`;
+      const canonical = (aliases[id] && aliases[id][i]) || i;
+      const rel = `/assets/images/actions/${id}-${canonical}.webp`;
       assert.strictEqual(eq.actionSteps[i - 1].image, rel, `${id}: 步骤${i}应指向实拍图`);
       const f = path.join(root, rel);
       assert.ok(fs.existsSync(f), `${id}: 缺少 ${rel}`);
       assert.ok(fs.statSync(f).size > 2000, `${id}: ${rel} 不应是空占位`);
+      assert.deepStrictEqual(readWebpSize(f), { width: 252, height: 252 }, `${id}: 步骤图应满足 3x 屏清晰度`);
     }
   }
+  const fsx = fs.readdirSync(path.join(root, 'assets/images/actions')).filter((name) => name.endsWith('.webp'));
+  assert.strictEqual(fsx.length, 72, '重复帧不应再占用主包（76 - 4）');
+});
+
+test('详情视图：重复的步骤素材只展示一次，后续重复步骤保留文字', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { buildDetailView } = require('../utils/detail.js');
+  const expectedDedup = ['chest-press-plate', 'lat-pulldown-2', 'rower', 'leg-extension'];
+  const deduped = [];
+  for (const eq of equipmentsData.equipments) {
+    const view = buildDetailView(eq);
+    const shown = view.actions.steps.map((step) => step.image).filter(Boolean);
+    assert.strictEqual(new Set(shown).size, shown.length, `${eq.id}: 同一张照片不应重复展示在多个阶段`);
+    const hasRealStepSources = eq.actionSteps.every((step) => !(step.image || '').includes('placeholder'));
+    if (hasRealStepSources && shown.length < 4) deduped.push(eq.id);
+    for (const step of view.actions.steps) {
+      assert.ok(step.description, `${eq.id}: 去重后文字步骤仍应保留`);
+      if (step.image) {
+        assert.ok(!step.image.includes('placeholder'), `${eq.id}: 不应展示占位图`);
+        assert.ok(step.image.endsWith('.webp'), `${eq.id}: 步骤图应为 WebP`);
+      }
+    }
+  }
+  assert.deepStrictEqual(deduped.sort(), expectedDedup.sort(), '当前仅四台素材不足的器械会折叠重复帧');
+  const wxml = fs.readFileSync(path.join(__dirname, '..', 'pages/equipment-detail/equipment-detail.wxml'), 'utf8');
+  assert.match(wxml, /<image[\s\S]*?webp="\{\{true\}\}"[\s\S]*?binderror="onStepImgError"/, '步骤图应启用 WebP 解析');
 });

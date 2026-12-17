@@ -82,22 +82,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，双脚踏实地面，背部与头部贴紧靠背，双手握把，与肩同宽或略宽。",
-          "image": "/assets/images/actions/chest-press-1.jpg"
+          "image": "/assets/images/actions/chest-press-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩挺胸，肩胛骨后缩收紧，吸气准备。",
-          "image": "/assets/images/actions/chest-press-2.jpg"
+          "image": "/assets/images/actions/chest-press-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气发力，将握把水平向前推出，肘部微屈不完全锁死。",
-          "image": "/assets/images/actions/chest-press-3.jpg"
+          "image": "/assets/images/actions/chest-press-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原至起始位置，配重片不完全落下。",
-          "image": "/assets/images/actions/chest-press-4.jpg"
+          "image": "/assets/images/actions/chest-press-4.webp"
         }
       ],
       "commonMistakes": [
@@ -151,22 +151,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，大腿被挡板固定，身体略微后倾约 15 度，双手宽握横杆。",
-          "image": "/assets/images/actions/lat-pulldown-1.jpg"
+          "image": "/assets/images/actions/lat-pulldown-1.webp"
         },
         {
           "name": "动作开始",
           "description": "挺胸沉肩，吸气准备。",
-          "image": "/assets/images/actions/lat-pulldown-2.jpg"
+          "image": "/assets/images/actions/lat-pulldown-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气发力，将横杆下拉至锁骨附近，肘部贴近身体两侧。",
-          "image": "/assets/images/actions/lat-pulldown-3.jpg"
+          "image": "/assets/images/actions/lat-pulldown-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，让背阔肌充分伸展，控制速度。",
-          "image": "/assets/images/actions/lat-pulldown-4.jpg"
+          "image": "/assets/images/actions/lat-pulldown-4.webp"
         }
       ],
       "commonMistakes": [
@@ -218,22 +218,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，背部贴紧靠背，双腿置于腿垫外侧（外展）或内侧（内收）。",
-          "image": "/assets/images/actions/leg-extension-1.jpg"
+          "image": "/assets/images/actions/leg-extension-1.webp"
         },
         {
           "name": "动作开始",
           "description": "双手握住座椅两侧把手，核心收紧，吸气准备。",
-          "image": "/assets/images/actions/leg-extension-2.jpg"
+          "image": "/assets/images/actions/leg-extension-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气发力，双腿向外打开（外展）或向内夹拢（内收），到目标幅度稍停。",
-          "image": "/assets/images/actions/leg-extension-3.jpg"
+          "image": "/assets/images/actions/leg-extension-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原至起始位置，臀部保持张力不完全放松。",
-          "image": "/assets/images/actions/leg-extension-4.jpg"
+          "image": "/assets/images/actions/leg-extension-3.webp"
         }
       ],
       "commonMistakes": [
@@ -285,22 +285,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，双脚勾住挡垫，胸部贴住胸垫，双手握把或轻抱头。",
-          "image": "/assets/images/actions/ab-crunch-1.jpg"
+          "image": "/assets/images/actions/ab-crunch-1.webp"
         },
         {
           "name": "动作开始",
           "description": "骨盆后倾，下背贴紧靠垫，吸气准备。",
-          "image": "/assets/images/actions/ab-crunch-2.jpg"
+          "image": "/assets/images/actions/ab-crunch-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，用腹肌发力带动上身向下卷曲，至腹部充分收缩。",
-          "image": "/assets/images/actions/ab-crunch-3.jpg"
+          "image": "/assets/images/actions/ab-crunch-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，控制速度，腹部始终保持张力。",
-          "image": "/assets/images/actions/ab-crunch-4.jpg"
+          "image": "/assets/images/actions/ab-crunch-4.webp"
         }
       ],
       "commonMistakes": [
@@ -355,22 +355,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "仰卧于凳，双眼位于杠铃正下方，双手略宽于肩握杠。",
-          "image": "/assets/images/actions/bench-press-rack-1.jpg"
+          "image": "/assets/images/actions/bench-press-rack-1.webp"
         },
         {
           "name": "动作开始",
           "description": "肩胛骨后缩下沉，挺胸，将杠铃从架上推出至胸部上方。",
-          "image": "/assets/images/actions/bench-press-rack-2.jpg"
+          "image": "/assets/images/actions/bench-press-rack-2.webp"
         },
         {
           "name": "动作执行",
           "description": "吸气，控制杠铃下放至乳头连线附近，轻触胸部后呼气推起。",
-          "image": "/assets/images/actions/bench-press-rack-3.jpg"
+          "image": "/assets/images/actions/bench-press-rack-3.webp"
         },
         {
           "name": "动作还原",
           "description": "呼气推起至手臂接近伸直，保持节奏重复。",
-          "image": "/assets/images/actions/bench-press-rack-4.jpg"
+          "image": "/assets/images/actions/bench-press-rack-4.webp"
         }
       ],
       "commonMistakes": [
@@ -426,22 +426,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "根据动作（深蹲/卧推）调整站位或凳位，双手握杠。",
-          "image": "/assets/images/actions/smith-machine-1.jpg"
+          "image": "/assets/images/actions/smith-machine-1.webp"
         },
         {
           "name": "动作开始",
           "description": "旋转挂钩解锁杠铃，核心收紧，吸气准备。",
-          "image": "/assets/images/actions/smith-machine-2.jpg"
+          "image": "/assets/images/actions/smith-machine-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，沿固定轨迹完成深蹲或推举动作。",
-          "image": "/assets/images/actions/smith-machine-3.jpg"
+          "image": "/assets/images/actions/smith-machine-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，结束时将杠铃旋转挂回挂钩。",
-          "image": "/assets/images/actions/smith-machine-4.jpg"
+          "image": "/assets/images/actions/smith-machine-4.webp"
         }
       ],
       "commonMistakes": [
@@ -491,22 +491,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "双脚站于跑带两侧，双手扶住把手。",
-          "image": "/assets/images/actions/treadmill-1.jpg"
+          "image": "/assets/images/actions/treadmill-1.webp"
         },
         {
           "name": "动作开始",
           "description": "启动低速，踏上跑带，逐渐适应节奏。",
-          "image": "/assets/images/actions/treadmill-2.jpg"
+          "image": "/assets/images/actions/treadmill-2.webp"
         },
         {
           "name": "动作执行",
           "description": "保持自然跑姿，目视前方，按目标时长运动。",
-          "image": "/assets/images/actions/treadmill-3.jpg"
+          "image": "/assets/images/actions/treadmill-3.webp"
         },
         {
           "name": "动作还原",
           "description": "逐步降速至停止，待跑带停稳再下机。",
-          "image": "/assets/images/actions/treadmill-4.jpg"
+          "image": "/assets/images/actions/treadmill-4.webp"
         }
       ],
       "commonMistakes": [
@@ -558,22 +558,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐上座椅，双脚扣入脚踏绑带。",
-          "image": "/assets/images/actions/spin-bike-1.jpg"
+          "image": "/assets/images/actions/spin-bike-1.webp"
         },
         {
           "name": "动作开始",
           "description": "选择低阻力，开始踩踏热身。",
-          "image": "/assets/images/actions/spin-bike-2.jpg"
+          "image": "/assets/images/actions/spin-bike-2.webp"
         },
         {
           "name": "动作执行",
           "description": "按目标强度调整阻力，保持均匀踏频。",
-          "image": "/assets/images/actions/spin-bike-3.jpg"
+          "image": "/assets/images/actions/spin-bike-3.webp"
         },
         {
           "name": "动作还原",
           "description": "逐步降低阻力与速度，放松后下车。",
-          "image": "/assets/images/actions/spin-bike-4.jpg"
+          "image": "/assets/images/actions/spin-bike-4.webp"
         }
       ],
       "commonMistakes": [
@@ -626,22 +626,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，双脚蹬脚踏，双手握把手，屈膝前倾。",
-          "image": "/assets/images/actions/rower-1.jpg"
+          "image": "/assets/images/actions/rower-1.webp"
         },
         {
           "name": "动作开始",
           "description": "腿部先发力蹬直，身体后倾，吸气准备。",
-          "image": "/assets/images/actions/rower-2.jpg"
+          "image": "/assets/images/actions/rower-1.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，腿—核心—手臂依次发力，将把手拉至腹部。",
-          "image": "/assets/images/actions/rower-3.jpg"
+          "image": "/assets/images/actions/rower-3.webp"
         },
         {
           "name": "动作还原",
           "description": "手臂—核心—腿依次还原，屈膝滑回起始位。",
-          "image": "/assets/images/actions/rower-4.jpg"
+          "image": "/assets/images/actions/rower-4.webp"
         }
       ],
       "commonMistakes": [
@@ -675,22 +675,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，背部贴紧靠背，双手握住两侧把手，手臂微屈。",
-          "image": "/assets/images/actions/chest-press-pad-1.jpg"
+          "image": "/assets/images/actions/chest-press-pad-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩挺胸，吸气准备。",
-          "image": "/assets/images/actions/chest-press-pad-2.jpg"
+          "image": "/assets/images/actions/chest-press-pad-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，用胸部发力将两侧把手向中间合拢，顶点停顿约 1 秒。",
-          "image": "/assets/images/actions/chest-press-pad-3.jpg"
+          "image": "/assets/images/actions/chest-press-pad-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，感受胸大肌拉伸。",
-          "image": "/assets/images/actions/chest-press-pad-4.jpg"
+          "image": "/assets/images/actions/chest-press-pad-4.webp"
         }
       ],
       "commonMistakes": [
@@ -742,22 +742,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，背部贴紧靠背，双手握住握把置于肩侧。",
-          "image": "/assets/images/actions/press-plate-a-1.jpg"
+          "image": "/assets/images/actions/press-plate-a-1.webp"
         },
         {
           "name": "动作开始",
           "description": "核心收紧，吸气准备。",
-          "image": "/assets/images/actions/press-plate-a-2.jpg"
+          "image": "/assets/images/actions/press-plate-a-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，将握把向上推起至手臂接近伸直，肘部微屈。",
-          "image": "/assets/images/actions/press-plate-a-3.jpg"
+          "image": "/assets/images/actions/press-plate-a-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢下放至肩侧，控制速度。",
-          "image": "/assets/images/actions/press-plate-a-4.jpg"
+          "image": "/assets/images/actions/press-plate-a-4.webp"
         }
       ],
       "commonMistakes": [
@@ -810,22 +810,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，背部贴紧靠背，双手握住握把，与肩同宽或略宽。",
-          "image": "/assets/images/actions/chest-press-plate-1.jpg"
+          "image": "/assets/images/actions/chest-press-plate-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩挺胸，吸气准备。",
-          "image": "/assets/images/actions/chest-press-plate-2.jpg"
+          "image": "/assets/images/actions/chest-press-plate-1.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，将握把水平向前推出，肘部微屈不完全锁死。",
-          "image": "/assets/images/actions/chest-press-plate-3.jpg"
+          "image": "/assets/images/actions/chest-press-plate-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，感受胸部拉伸。",
-          "image": "/assets/images/actions/chest-press-plate-4.jpg"
+          "image": "/assets/images/actions/chest-press-plate-4.webp"
         }
       ],
       "commonMistakes": [
@@ -947,22 +947,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "跪或站于托板，双手握住横杆，与肩同宽。",
-          "image": "/assets/images/actions/lat-pulldown-2-1.jpg"
+          "image": "/assets/images/actions/lat-pulldown-2-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩，核心收紧，吸气准备。",
-          "image": "/assets/images/actions/lat-pulldown-2-2.jpg"
+          "image": "/assets/images/actions/lat-pulldown-2-1.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，用背部发力将身体向上拉起（辅助引体）或把横杆下压至大腿前侧（直臂下压）。",
-          "image": "/assets/images/actions/lat-pulldown-2-3.jpg"
+          "image": "/assets/images/actions/lat-pulldown-2-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，充分伸展背阔肌。",
-          "image": "/assets/images/actions/lat-pulldown-2-4.jpg"
+          "image": "/assets/images/actions/lat-pulldown-2-4.webp"
         }
       ],
       "commonMistakes": [
@@ -1017,22 +1017,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，双脚蹬脚踏，胸部贴垫，双手握住把手。",
-          "image": "/assets/images/actions/seated-row-1.jpg"
+          "image": "/assets/images/actions/seated-row-1.webp"
         },
         {
           "name": "动作开始",
           "description": "挺胸沉肩，手臂向前伸直，吸气准备。",
-          "image": "/assets/images/actions/seated-row-2.jpg"
+          "image": "/assets/images/actions/seated-row-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，肘部贴近身体向后拉，肩胛骨后缩，将把手拉至腹部。",
-          "image": "/assets/images/actions/seated-row-3.jpg"
+          "image": "/assets/images/actions/seated-row-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，背部充分伸展。",
-          "image": "/assets/images/actions/seated-row-4.jpg"
+          "image": "/assets/images/actions/seated-row-4.webp"
         }
       ],
       "commonMistakes": [
@@ -1085,22 +1085,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "仰卧于斜凳，双手略宽于肩握杠，双脚踏实地面。",
-          "image": "/assets/images/actions/incline-bench-1.jpg"
+          "image": "/assets/images/actions/incline-bench-1.webp"
         },
         {
           "name": "动作开始",
           "description": "肩胛骨后缩下沉，挺胸，将杠铃推出至胸部上方。",
-          "image": "/assets/images/actions/incline-bench-2.jpg"
+          "image": "/assets/images/actions/incline-bench-2.webp"
         },
         {
           "name": "动作执行",
           "description": "吸气，控制杠铃下放至上胸（锁骨下方），轻触后呼气推起。",
-          "image": "/assets/images/actions/incline-bench-3.jpg"
+          "image": "/assets/images/actions/incline-bench-3.webp"
         },
         {
           "name": "动作还原",
           "description": "呼气推起至手臂接近伸直，保持节奏重复。",
-          "image": "/assets/images/actions/incline-bench-4.jpg"
+          "image": "/assets/images/actions/incline-bench-4.webp"
         }
       ],
       "commonMistakes": [
@@ -1221,22 +1221,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "仰卧于凳，双脚勾住滚筒，双手轻抱头或放于胸前。",
-          "image": "/assets/images/actions/adjustable-bench-1.jpg"
+          "image": "/assets/images/actions/adjustable-bench-1.webp"
         },
         {
           "name": "动作开始",
           "description": "下背贴凳，吸气准备。",
-          "image": "/assets/images/actions/adjustable-bench-2.jpg"
+          "image": "/assets/images/actions/adjustable-bench-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，用腹部发力卷起上身，肩胛骨离凳即可。",
-          "image": "/assets/images/actions/adjustable-bench-3.jpg"
+          "image": "/assets/images/actions/adjustable-bench-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原，控制速度。",
-          "image": "/assets/images/actions/adjustable-bench-4.jpg"
+          "image": "/assets/images/actions/adjustable-bench-4.webp"
         }
       ],
       "commonMistakes": [
@@ -1515,22 +1515,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐在座椅上，背部贴紧靠背，双臂伸直握住握把，肘部搭在托垫上。",
-          "image": "/assets/images/actions/seated-biceps-curl-1.jpg"
+          "image": "/assets/images/actions/seated-biceps-curl-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩收紧核心，吸气准备，上臂保持稳定不离开托垫。",
-          "image": "/assets/images/actions/seated-biceps-curl-2.jpg"
+          "image": "/assets/images/actions/seated-biceps-curl-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，缓慢弯曲肘部将握把向上举起，感受肱二头肌收缩。",
-          "image": "/assets/images/actions/seated-biceps-curl-3.jpg"
+          "image": "/assets/images/actions/seated-biceps-curl-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原至手臂接近伸直，全程保持上臂固定。",
-          "image": "/assets/images/actions/seated-biceps-curl-4.jpg"
+          "image": "/assets/images/actions/seated-biceps-curl-4.webp"
         }
       ],
       "commonMistakes": [
@@ -1582,22 +1582,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，背部贴紧靠背，双手握住两侧握把，肘部弯曲贴近身体。",
-          "image": "/assets/images/actions/seated-triceps-extension-1.jpg"
+          "image": "/assets/images/actions/seated-triceps-extension-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩，核心收紧，吸气准备。",
-          "image": "/assets/images/actions/seated-triceps-extension-2.jpg"
+          "image": "/assets/images/actions/seated-triceps-extension-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，缓慢伸直手臂向下推压握把，感受肱三头肌收缩。",
-          "image": "/assets/images/actions/seated-triceps-extension-3.jpg"
+          "image": "/assets/images/actions/seated-triceps-extension-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原至肘部弯曲，全程保持上臂稳定。",
-          "image": "/assets/images/actions/seated-triceps-extension-4.jpg"
+          "image": "/assets/images/actions/seated-triceps-extension-4.webp"
         }
       ],
       "commonMistakes": [
@@ -1650,22 +1650,22 @@ module.exports = {
         {
           "name": "准备姿势",
           "description": "坐稳，大腿卡在固定垫下，双手握住横杆，身体略后倾。",
-          "image": "/assets/images/actions/plate-lat-pulldown-1.jpg"
+          "image": "/assets/images/actions/plate-lat-pulldown-1.webp"
         },
         {
           "name": "动作开始",
           "description": "沉肩挺胸，肩胛骨下沉后缩，吸气准备。",
-          "image": "/assets/images/actions/plate-lat-pulldown-2.jpg"
+          "image": "/assets/images/actions/plate-lat-pulldown-2.webp"
         },
         {
           "name": "动作执行",
           "description": "呼气，用背部发力将横杆下拉至锁骨附近，肘部向后向下。",
-          "image": "/assets/images/actions/plate-lat-pulldown-3.jpg"
+          "image": "/assets/images/actions/plate-lat-pulldown-3.webp"
         },
         {
           "name": "动作还原",
           "description": "吸气缓慢还原至手臂接近伸直，感受背阔肌拉伸。",
-          "image": "/assets/images/actions/plate-lat-pulldown-4.jpg"
+          "image": "/assets/images/actions/plate-lat-pulldown-4.webp"
         }
       ],
       "commonMistakes": [
