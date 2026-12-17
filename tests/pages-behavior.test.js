@@ -193,3 +193,28 @@ test('详情页：未知 id 返回安全空状态，页面不抛错', () => {
   assert.equal(page.data.isFav, false);
   page.onUnload();
 });
+
+test('详情页：收藏成功/失败与图片失败事件按真实页面逻辑更新', () => {
+  const runtime = createRuntime();
+  const page = loadPage('../pages/equipment-detail/equipment-detail.js');
+  page.onLoad({ id: 'chest-press' });
+  page.onToggleFav();
+  assert.equal(page.data.isFav, true);
+  assert.deepEqual(runtime.toasts.slice(-1), ['已收藏']);
+
+  // 模拟防连点计时结束；下一次写入失败时界面应回退到旧状态。
+  page._favBusy = false;
+  runtime.failWrites = true;
+  page.onToggleFav();
+  assert.equal(page.data.isFav, true, '取消失败时不能把已收藏状态改成未收藏');
+  assert.equal(page._favBusy, false);
+  assert.deepEqual(runtime.toasts.slice(-1), ['收藏保存失败']);
+
+  page.onHeroError();
+  page.onMuscleMapError();
+  page.onStepImgError({ currentTarget: { dataset: { index: 2 } } });
+  assert.equal(page.data.heroError, true);
+  assert.equal(page.data.muscleMapError, true);
+  assert.equal(page.data.stepErrors['2'], true);
+  page.onUnload();
+});

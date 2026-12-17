@@ -5,7 +5,7 @@ Usage:
     python scripts/build-readme-assets.py <capture-dir>
 
 <capture-dir> holds the full-window simulator captures used for the first
-public release (home.webp, detail-top.webp, ...). Raw captures live outside
+public release (home.jpg, detail-top.jpg, ...). Raw captures live outside
 the repository; this script crops the simulator area, masks the rounded
 corners, and writes the committed assets under docs/screenshots/.
 """
@@ -21,17 +21,19 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "screenshots"
 
-# Simulator screen bounds in the 1540 x 1083 DevTools window capture.
-SCREEN_BOX = (1131, 113, 1493, 906)
+# Simulator screen bounds in the 1610 x 1006 DevTools window capture.
+CAPTURE_SIZE = (1610, 1006)
+SCREEN_BOX = (1229, 105, 1567, 842)
+TARGET_WIDTH = 362
 BACKGROUND = (243, 241, 235)
 
 SCREENS = {
-    "equipment-home": "home.webp",
-    "equipment-detail": "detail-top.webp",
-    "action-steps": "detail-steps-2.webp",
-    "muscle-training": "muscle-actions.webp",
-    "fat-loss": "fatloss-expanded.webp",
-    "favorites": "favorites.webp",
+    "equipment-home": "home.jpg",
+    "equipment-detail": "detail-top.jpg",
+    "action-steps": "detail-steps-2.jpg",
+    "muscle-training": "muscle-actions.jpg",
+    "fat-loss": "fatloss-expanded.jpg",
+    "favorites": "favorites.jpg",
 }
 
 
@@ -52,11 +54,12 @@ def rounded_mask(width: int, height: int, radius: int) -> Image.Image:
 
 def load_screen(raw_dir: Path, filename: str) -> Image.Image:
     image = Image.open(raw_dir / filename).convert("RGB")
-    if image.size != (1540, 1083):
-        raise ValueError(f"{filename}: expected 1540x1083 capture, got {image.size}")
+    if image.size != CAPTURE_SIZE:
+        raise ValueError(f"{filename}: expected {CAPTURE_SIZE[0]}x{CAPTURE_SIZE[1]} capture, got {image.size}")
     cropped = image.crop(SCREEN_BOX)
-    cropped = cropped.resize((362, 793), Image.Resampling.LANCZOS).convert("RGBA")
-    cropped.putalpha(rounded_mask(362, 793, 26))
+    target_height = round(cropped.height * TARGET_WIDTH / cropped.width)
+    cropped = cropped.resize((TARGET_WIDTH, target_height), Image.Resampling.LANCZOS).convert("RGBA")
+    cropped.putalpha(rounded_mask(TARGET_WIDTH, target_height, 26))
     return cropped
 
 

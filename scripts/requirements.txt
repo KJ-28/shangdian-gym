@@ -1,0 +1,3 @@
+# 仅素材再生成/质量检查需要，运行小程序与 npm test 不需要
+Pillow>=10
+pillow-heif>=0.16

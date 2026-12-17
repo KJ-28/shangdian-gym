@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 
 const favorites = require('../utils/favorites.js');
 const favoritesCloud = require('../utils/favorites-cloud.js');
+const favoritesSync = require('../utils/favorites-sync.js');
 const cloudMerge = require('../cloudfunctions/favorites/merge.js');
 const { createFavoritesHandler, docIdFor, isValidEquipmentId } = require('../cloudfunctions/favorites/core.js');
 
@@ -352,4 +353,25 @@ test('页面接入：详情页同步回调以当前本地状态为准，空结�
     const src = fs.readFileSync(path.join(root, `pages/${page}/${page}.js`), 'utf8');
     assert.ok(src.includes('syncOnShow'), `${page} 页应在 onShow 同步收藏`);
   }
+});
+
+test('syncOnShow：真实同步后把最新收藏回调给页面并返回同一结果', async () => {
+  const server = createServer('show-user');
+  await server.handler({ action: 'set', id: 'remote-only', favorite: true });
+  const storage = createStorage();
+  const client = clientFor(storage, server.handler);
+  assert.equal(favorites.toggleFavorite(client, 'local-new').ok, true);
+  let seen = null;
+  const returned = await favoritesSync.syncOnShow(client, (ids) => { seen = ids; });
+  assert.deepEqual(seen.slice().sort(), ['local-new', 'remote-only']);
+  assert.deepEqual(returned, seen);
+  assert.deepEqual(favorites.getFavorites(storage).sort(), ['local-new', 'remote-only']);
+
+  const offline = {
+    getStorageSync: storage.getStorageSync,
+    setStorageSync: storage.setStorageSync
+  };
+  let fallback = null;
+  const ids = await favoritesSync.syncOnShow(offline, (value) => { fallback = value; });
+  assert.deepEqual(fallback, ids);
 });
