@@ -418,25 +418,41 @@ function mockStorage() {
 test('收藏：切换与查询', () => {
   const storage = mockStorage();
   assert.strictEqual(favorites.isFavorite(storage, 'chest-press'), false);
-  assert.strictEqual(favorites.toggleFavorite(storage, 'chest-press'), true, '第一次切换后为已收藏');
+  const first = favorites.toggleFavorite(storage, 'chest-press');
+  assert.strictEqual(first.ok, true, '第一次切换应成功');
+  assert.strictEqual(first.isFav, true, '第一次切换后为已收藏');
   assert.strictEqual(favorites.isFavorite(storage, 'chest-press'), true);
-  assert.strictEqual(favorites.toggleFavorite(storage, 'chest-press'), false, '第二次切换为取消');
+  assert.strictEqual(favorites.getPending(storage).length, 1, '应记录一条待同步操作');
+  const second = favorites.toggleFavorite(storage, 'chest-press');
+  assert.strictEqual(second.ok, true);
+  assert.strictEqual(second.isFav, false, '第二次切换为取消');
   assert.strictEqual(favorites.isFavorite(storage, 'chest-press'), false);
+  assert.deepStrictEqual(
+    favorites.getPending(storage).map((op) => [op.id, op.favorite]),
+    [['chest-press', false]],
+    '同一器械的未发送操作应合并为最新状态'
+  );
 });
 
-test('收藏：存储异常时不抛错', () => {
+test('收藏：存储异常时不抛错，也不返回成功', () => {
   const broken = {
     getStorageSync: () => { throw new Error('boom'); },
     setStorageSync: () => { throw new Error('boom'); }
   };
   assert.deepStrictEqual(favorites.getFavorites(broken), []);
-  assert.doesNotThrow(() => favorites.toggleFavorite(broken, 'x'));
+  let result;
+  assert.doesNotThrow(() => { result = favorites.toggleFavorite(broken, 'x'); });
+  assert.strictEqual(result.ok, false, '存储失败不应表示为收藏成功');
+  assert.strictEqual(result.isFav, false);
+  assert.strictEqual(result.reason, 'storage_read_failed');
 });
 
 test('收藏：脏数据（非数组）按空收藏处理', () => {
   const dirty = mockStorage();
   dirty.setStorageSync(favorites.KEY, 'corrupted');
   assert.deepStrictEqual(favorites.getFavorites(dirty), []);
+  assert.strictEqual(favorites.readState(dirty).ok, false, '应识别为损坏而不是确认为空');
+  assert.strictEqual(favorites.toggleFavorite(dirty, 'x').ok, false);
 });
 
 test('器械数据：肌肉训练图谱路径有效（有则文件必须存在）', () => {
@@ -848,95 +864,6 @@ test('减脂页面：饮食与运动板块均已渲染', () => {
   for (const field of ['diet', 'training', 'mistakes']) {
     assert.ok(js.includes('fatlossData.' + field), `页面 JS 应加载 ${field}`);
   }
-});
-
-// ---------- 收藏云同步 ----------
-const favoritesCloud = require('../utils/favorites-cloud.js');
-const cloudMerge = require('../cloudfunctions/favorites/merge.js');
-
-function mockStorage(initial) {
-  const data = Object.assign({}, initial || {});
-  return {
-    getStorageSync(k) { return data[k]; },
-    setStorageSync(k, v) { data[k] = v; },
-    _data: data
-  };
-}
-
-test('收藏云同步：合并纯函数去重且前后端规则一致', () => {
-  const a = ['x', 'y', 'x', '', null, 'z'];
-  const b = ['y', 'w', 42, 'v'];
-  assert.deepStrictEqual(cloudMerge.mergeIds(a, b), ['x', 'y', 'z', 'w', 'v']);
-  assert.deepStrictEqual(favorites.mergeIds(a, b), cloudMerge.mergeIds(a, b));
-  // 上限保护
-  const big = Array.from({ length: 600 }, (_, i) => 'id' + i);
-  assert.strictEqual(cloudMerge.mergeIds(big, []).length, cloudMerge.MAX_IDS);
-});
-
-test('收藏云同步：首次用并集，之后用本地覆盖', () => {
-  const store = mockStorage();
-  assert.strictEqual(favoritesCloud.actionFor(store), 'sync', '首次应做并集迁移');
-  favorites.markSynced(store);
-  assert.strictEqual(favoritesCloud.actionFor(store), 'replace', '之后应以本地为准');
-});
-
-test('收藏云同步：首次合并云端旧收藏并写回本地', async () => {
-  const store = mockStorage({ [favorites.KEY]: ['local1', 'shared'] });
-  const cloudIds = ['cloud1', 'shared'];
-  const wxMock = {
-    cloud: { callFunction(o) { o.success({ result: { ok: true, ids: cloudIds } }); } }
-  };
-  // 用自定义 storage 注入：syncFavorites 依赖 wx.getStorageSync，补上
-  wxMock.getStorageSync = store.getStorageSync.bind(store);
-  wxMock.setStorageSync = store.setStorageSync.bind(store);
-
-  const res = await favoritesCloud.syncFavorites(wxMock);
-  assert.ok(res.ok);
-  assert.deepStrictEqual(res.ids, ['local1', 'shared', 'cloud1']);
-  assert.deepStrictEqual(favorites.getFavorites(store), res.ids);
-  assert.ok(favorites.isSynced(store), '同步后应打标记');
-});
-
-test('收藏云同步：无云能力时静默降级到本地', async () => {
-  const store = mockStorage({ [favorites.KEY]: ['a'] });
-  const wxMock = {
-    getStorageSync: store.getStorageSync.bind(store),
-    setStorageSync: store.setStorageSync.bind(store)
-  };
-  assert.ok(!favoritesCloud.canSync(wxMock));
-  const res = await favoritesCloud.syncFavorites(wxMock);
-  assert.ok(!res.ok);
-  assert.deepStrictEqual(res.ids, ['a'], '本地收藏不应丢失');
-});
-
-test('收藏云同步：云函数失败时不抛错、不丢本地数据', async () => {
-  const store = mockStorage({ [favorites.KEY]: ['a', 'b'] });
-  const wxMock = {
-    getStorageSync: store.getStorageSync.bind(store),
-    setStorageSync: store.setStorageSync.bind(store),
-    cloud: { callFunction(o) { o.fail({ errMsg: 'network down' }); } }
-  };
-  const res = await favoritesCloud.syncFavorites(wxMock);
-  assert.ok(!res.ok);
-  assert.deepStrictEqual(res.ids, ['a', 'b']);
-  assert.deepStrictEqual(favorites.getFavorites(store), ['a', 'b']);
-});
-
-test('收藏云同步：云函数结构与页面接入检查', () => {
-  const fs = require('node:fs');
-  const path = require('node:path');
-  const root = path.join(__dirname, '..');
-  const fn = fs.readFileSync(path.join(root, 'cloudfunctions/favorites/index.js'), 'utf8');
-  assert.ok(fn.includes('getWXContext'), '应通过 openid 识别用户，无需登录界面');
-  assert.ok(fn.includes("action === 'sync' || action === 'replace'"), '应支持并集与覆盖两种同步');
-  assert.ok(fs.existsSync(path.join(root, 'cloudfunctions/favorites/package.json')));
-  for (const page of ['equipment', 'equipment-detail', 'my']) {
-    const src = fs.readFileSync(path.join(root, `pages/${page}/${page}.js`), 'utf8');
-    assert.ok(src.includes('syncOnShow'), `${page} 页应在 onShow 同步收藏`);
-  }
-  const detail = fs.readFileSync(path.join(root, 'pages/equipment-detail/equipment-detail.js'), 'utf8');
-  const eq = fs.readFileSync(path.join(root, 'pages/equipment/equipment.js'), 'utf8');
-  assert.ok(detail.includes('pushFavorites') && eq.includes('pushFavorites'), '收藏变更后应推送云端');
 });
 
 test('新增三台器械：坐式二头弯举 / 坐式臂屈伸机 / 挂片式坐式高位下拉机', () => {

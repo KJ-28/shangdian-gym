@@ -1,32 +1,28 @@
 /**
- * 收藏云同步（无登录界面，openid 由云函数上下文提供）
- *
- * 设计原则：
- * 1. 本地缓存是主数据源 —— 点击收藏立即生效，离线也能用；
- * 2. 首次同步 sync = 并集（迁移旧设备收藏），之后 replace = 以本地为准
- *    （否则取消收藏会被云端旧数据合并回来，导致取消失效）；
- * 3. 云失败不影响本地使用，全程静默无提示；
- * 4. 纯逻辑与 wx 调用分离，便于测试。
+ * 收藏云同步：每个收藏项是一次独立操作（set favorite=true/false），
+ * 不再用整表 replace。请求按队列串行，响应以 opId 精确确认。
  */
 const favorites = require('./favorites.js');
 
 const FUNCTION_NAME = 'favorites';
+const MAX_SYNC_STEPS = favorites.MAX_IDS * 2;
 
-/** 是否具备云同步条件 */
+// 单 JS 运行时内的全局串行队列：所有页面共用，避免 onShow 与点击推送交错。
+let syncTail = Promise.resolve();
+
 function canSync(wxObj) {
   return !!(wxObj && wxObj.cloud && typeof wxObj.cloud.callFunction === 'function');
 }
 
 /**
- * 调用收藏云函数，永不 reject
- * @returns {Promise<{ok:boolean, ids?:Array, reason?:string}>}
+ * 调用云函数，始终收敛为 {ok, ids?, reason?}，不向外 reject。
+ * action=get 必须返回 ids；action=set 只要求 ok:true。
  */
-function callCloud(wxObj, action, ids) {
+function callCloud(wxObj, action, payload) {
   if (!canSync(wxObj)) {
     return Promise.resolve({ ok: false, reason: 'no_cloud' });
   }
-  const data = { action };
-  if (action === 'sync' || action === 'replace') data.ids = ids || [];
+  const data = Object.assign({ action }, payload || {});
   try {
     return new Promise((resolve) => {
       wxObj.cloud.callFunction({
@@ -34,8 +30,9 @@ function callCloud(wxObj, action, ids) {
         data,
         success(res) {
           const result = res && res.result;
-          if (result && result.ok && Array.isArray(result.ids)) {
-            resolve({ ok: true, ids: result.ids });
+          const hasIds = action !== 'get' || (result && Array.isArray(result.ids));
+          if (result && result.ok === true && hasIds) {
+            resolve({ ok: true, ids: Array.isArray(result.ids) ? result.ids : undefined });
           } else {
             resolve({ ok: false, reason: (result && result.reason) || 'bad_result' });
           }
@@ -50,50 +47,70 @@ function callCloud(wxObj, action, ids) {
   }
 }
 
-/** 首次同步用并集，之后用本地覆盖云端 */
-function actionFor(storage) {
-  return favorites.isSynced(storage) ? 'replace' : 'sync';
+function failed(wxObj, reason) {
+  return { ok: false, ids: favorites.getFavorites(wxObj), changed: false, reason };
 }
 
 /**
- * 页面 onShow 同步：首次并集迁移，之后本地覆盖云端；结果写回本地
- * @returns {Promise<{ok:boolean, ids:Array, changed:boolean}>}
+ * 单次同步：迁移旧本地数据 → 先拉取云端并叠加未确认操作 → 串行清空待同步队列。
+ * 先拉后推可让旧版 ids[] 文档先完成迁移，也避免在途响应回滚新的本地操作。
+ */
+async function syncOnce(wxObj) {
+  const migrated = favorites.ensureMigrated(wxObj);
+  if (!migrated.ok) return failed(wxObj, migrated.reason);
+
+  const pulled = await callCloud(wxObj, 'get', {});
+  if (!pulled.ok) return failed(wxObj, pulled.reason);
+  const applied = favorites.applyRemoteIds(wxObj, pulled.ids);
+  if (!applied.ok) return failed(wxObj, applied.reason);
+
+  for (let step = 0; step < MAX_SYNC_STEPS; step += 1) {
+    const read = favorites.readState(wxObj);
+    if (!read.ok) return failed(wxObj, read.reason);
+    const op = read.state.pending[0];
+    if (!op) break;
+
+    const pushed = await callCloud(wxObj, 'set', { id: op.id, favorite: op.favorite });
+    if (!pushed.ok) return failed(wxObj, pushed.reason);
+
+    const acked = favorites.acknowledgeOp(wxObj, op.opId);
+    if (!acked.ok) return failed(wxObj, acked.reason);
+    if (step === MAX_SYNC_STEPS - 1) return failed(wxObj, 'queue_not_drained');
+  }
+
+  const finalState = favorites.readState(wxObj);
+  if (!finalState.ok) return failed(wxObj, finalState.reason);
+  return {
+    ok: true,
+    ids: finalState.state.ids,
+    changed: applied.changed,
+    reason: ''
+  };
+}
+
+function runExclusive(task) {
+  const run = syncTail.then(task, task);
+  syncTail = run.then(() => undefined, () => undefined);
+  return run;
+}
+
+/**
+ * 入队同步。即使上一次还没返回，本次调用也会排在后面执行，
+ * 因而能读到上一次执行期间新增的待同步操作。
  */
 function syncFavorites(wxObj) {
-  const local = favorites.getFavorites(wxObj);
-  const action = actionFor(wxObj);
-  return callCloud(wxObj, action, local).then((res) => {
-    if (!res.ok) {
-      return { ok: false, ids: local, changed: false };
-    }
-    // replace 时云端返回的就是本地列表；sync 时返回并集
-    const merged = favorites.mergeIds(local, action === 'sync' ? res.ids : []);
-    const changed = merged.length !== local.length ||
-      merged.some((id, i) => id !== local[i]);
-    if (changed) favorites.setFavorites(wxObj, merged);
-    favorites.markSynced(wxObj);
-    return { ok: true, ids: merged, changed };
-  });
+  return runExclusive(() => syncOnce(wxObj)).catch(() => failed(wxObj, 'unexpected_error'));
 }
 
-/**
- * 收藏变更后主动推送本地列表到云端（覆盖）
- * 未首次同步时先标记已同步，避免后续又做并集合并
- * @returns {Promise<{ok:boolean}>}
- */
+/** 收藏变更后立即请求一次同步；操作本身已在 toggleFavorite 时持久化排队。 */
 function pushFavorites(wxObj) {
-  const local = favorites.getFavorites(wxObj);
-  return callCloud(wxObj, 'replace', local).then((res) => {
-    if (res.ok) favorites.markSynced(wxObj);
-    return { ok: res.ok };
-  });
+  return syncFavorites(wxObj);
 }
 
 module.exports = {
   FUNCTION_NAME,
   canSync,
   callCloud,
-  actionFor,
   syncFavorites,
   pushFavorites
 };

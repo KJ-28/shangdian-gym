@@ -26,15 +26,20 @@ function toast(title) {
 }
 
 /**
- * 收藏切换并给出即时反馈
- * @returns {boolean} 切换后的收藏状态
+ * 收藏切换并给出即时反馈。
+ * 本地未写成功时不点亮星标、不提示成功。
+ * @returns {{ok:boolean, isFav:boolean, reason?:string}}
  */
 function toggleFavoriteWithFeedback(storage, id) {
   const favorites = require('./favorites.js');
-  const isFav = favorites.toggleFavorite(storage, id);
+  const result = favorites.toggleFavorite(storage, id);
+  if (!result.ok) {
+    toast('收藏保存失败');
+    return result;
+  }
   haptic('light');
-  toast(isFav ? '已收藏' : '已取消收藏');
-  return isFav;
+  toast(result.isFav ? '已收藏' : '已取消收藏');
+  return result;
 }
 
 module.exports = { haptic, toast, toggleFavoriteWithFeedback };

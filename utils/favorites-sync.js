@@ -14,7 +14,10 @@ function syncOnShow(wxObj, onMerged) {
     if (typeof onMerged === 'function') onMerged(ids);
     return ids;
   };
-  return favoritesCloud.syncFavorites(wxObj).then((res) => apply(res.ids));
+  return favoritesCloud.syncFavorites(wxObj).then(
+    (res) => apply(res.ids),
+    () => apply(require('./favorites.js').getFavorites(wxObj))
+  );
 }
 
 module.exports = { syncOnShow };

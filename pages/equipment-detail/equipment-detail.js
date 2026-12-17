@@ -33,7 +33,9 @@ Page({
       syncOnShow(wx, (ids) => {
         const { detail } = this.data;
         if (detail && detail.found) {
-          this.setData({ isFav: ids.indexOf(detail.id) !== -1 });
+          // 回调参数可能来自较早的快照；以当前持久化状态为准，避免覆盖用户刚完成的切换。
+          const currentIds = favorites.getFavorites(wx);
+          this.setData({ isFav: currentIds.indexOf(detail.id) !== -1 });
         }
       });
       this._syncTimer = null;
@@ -63,8 +65,12 @@ Page({
     const { detail } = this.data;
     if (!detail || !detail.found) return;
     this._favBusy = true;
-    const isFav = toggleFavoriteWithFeedback(wx, detail.id);
-    this.setData({ isFav });
+    const result = toggleFavoriteWithFeedback(wx, detail.id);
+    if (!result.ok) {
+      this._favBusy = false;
+      return;
+    }
+    this.setData({ isFav: result.isFav });
     pushFavorites(wx);  // 静默推送到云端，失败不影响本地
     this._favTimer = setTimeout(() => { this._favBusy = false; }, 300);
   },

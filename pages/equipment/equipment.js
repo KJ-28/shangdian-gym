@@ -172,7 +172,12 @@ Page({
     if (this._favBusy) return;              // 防连点
     this._favBusy = true;
     const id = e.currentTarget.dataset.id;
-    const isFav = toggleFavoriteWithFeedback(wx, id);
+    const result = toggleFavoriteWithFeedback(wx, id);
+    if (!result.ok) {
+      this._favBusy = false;
+      return;
+    }
+    const isFav = result.isFav;
 
     // 只改这一条的 isFav，不做整表重建
     const index = this.data.equipments.findIndex((item) => item.id === id);

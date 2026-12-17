@@ -326,21 +326,25 @@ test('反馈工具：wx 不可用时安全降级', () => {
   assert.strictEqual(feedback.haptic(), false);
   assert.strictEqual(feedback.toast('测试'), false);
   const storage = mockStorage();
-  assert.strictEqual(feedback.toggleFavoriteWithFeedback(storage, 'a'), true);
+  const result = feedback.toggleFavoriteWithFeedback(storage, 'a');
+  assert.strictEqual(result.ok, true);
+  assert.strictEqual(result.isFav, true);
   assert.strictEqual(favorites.isFavorite(storage, 'a'), true);
   if (original) globalThis.wx = original;
 });
 
 test('反馈工具：wx 可用时触发触觉与提示', () => {
-  const calls = { vibrate: 0, toast: 0 };
+  const calls = { vibrate: 0, toasts: [] };
   globalThis.wx = {
     vibrateShort: () => { calls.vibrate += 1; },
-    showToast: () => { calls.toast += 1; }
+    showToast: (options) => { calls.toasts.push(options.title); }
   };
   const storage = mockStorage();
-  assert.strictEqual(feedback.toggleFavoriteWithFeedback(storage, 'b'), true);
+  const result = feedback.toggleFavoriteWithFeedback(storage, 'b');
+  assert.strictEqual(result.ok, true);
+  assert.strictEqual(result.isFav, true);
   assert.strictEqual(calls.vibrate, 1);
-  assert.strictEqual(calls.toast, 1);
+  assert.deepStrictEqual(calls.toasts, ['已收藏']);
   delete globalThis.wx;
 });
 
@@ -350,7 +354,28 @@ test('反馈工具：接口抛错时不阻断操作', () => {
     showToast: () => { throw new Error('boom'); }
   };
   const storage = mockStorage();
-  assert.doesNotThrow(() => feedback.toggleFavoriteWithFeedback(storage, 'c'));
+  let result;
+  assert.doesNotThrow(() => { result = feedback.toggleFavoriteWithFeedback(storage, 'c'); });
+  assert.strictEqual(result.ok, true);
+  assert.strictEqual(result.isFav, true);
+  delete globalThis.wx;
+});
+
+test('反馈工具：本地保存失败时提示失败且不点亮收藏', () => {
+  const calls = { vibrate: 0, toasts: [] };
+  globalThis.wx = {
+    vibrateShort: () => { calls.vibrate += 1; },
+    showToast: (options) => { calls.toasts.push(options.title); }
+  };
+  const broken = {
+    getStorageSync: () => [],
+    setStorageSync: () => { throw new Error('quota exceeded'); }
+  };
+  const result = feedback.toggleFavoriteWithFeedback(broken, 'chest-press');
+  assert.strictEqual(result.ok, false);
+  assert.strictEqual(result.isFav, false);
+  assert.strictEqual(calls.vibrate, 0, '失败时不应给出成功触觉反馈');
+  assert.deepStrictEqual(calls.toasts, ['收藏保存失败']);
   delete globalThis.wx;
 });
 
